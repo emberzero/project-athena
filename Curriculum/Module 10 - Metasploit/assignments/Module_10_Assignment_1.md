@@ -17,9 +17,28 @@ post-exploitation, and tie every step you took to the control that detects or pr
 
 ## Setup
 
+You can use either of two labs. Say in Task 1 which one you used.
+
+### Option 1: the class lab portal (recommended)
+
+Your instructor runs a lab portal with a ready-made target, **Metasploit I**. Nothing to download
+apart from Kali.
+
+- **Attacker:** Kali Linux, in a VM or installed, with Metasploit updated as below. Set its hostname
+  to `<lastname>-kali`.
+- Log in to the portal, create a WireGuard config and connect. Start **Metasploit I**; the portal
+  shows its address once it is ready. It is deleted automatically after three hours, so save your
+  database and notes as you go. Starting it again gives you a fresh box with a new address and flag.
+- The target's hostname is already `<yourname>-target`, and it can connect back to your VPN address
+  (and only yours), so reverse payloads work.
+- The target sits on a second, internal network that you cannot reach directly. That is the
+  network for bonus option A.
+- Isolation is the portal's job: you can only reach your own instance, and it can only reach you.
+
+### Option 2: your own VMs
+
 Everything here is free and runs on one laptop. Budget roughly 8 GB of RAM and 40 GB of disk for two
-VMs at once; if your machine cannot manage both, ask your instructor about lab access rather than
-cutting the isolation.
+VMs at once; if your machine cannot manage both, use option 1 rather than cutting the isolation.
 
 - A hypervisor: VirtualBox, VMware Workstation Player, UTM or KVM. All have a free option.
 - **Attacker VM:** Kali Linux. Metasploit is preinstalled. Update with
@@ -42,7 +61,8 @@ cutting the isolation.
 
 ## Rules of engagement
 
-- **In scope:** only the two VMs on your own isolated virtual network.
+- **In scope:** only the two VMs on your own isolated virtual network, or, with option 1, only the
+  Metasploit I instance you started yourself and the internal network behind it.
 - **Out of scope:** everything else. Your host machine, the school network, the hypervisor's NAT
   network, other students' VMs, anything on the internet. No exceptions, and no "just a quick scan"
   of something outside the lab.
@@ -55,9 +75,11 @@ cutting the isolation.
 ## Task 1: Build and document the lab
 
 1. Create both VMs on an isolated network. Record the hypervisor, the network mode, the subnet, and
-   each VM's address.
+   each VM's address. With option 1, record your VPN address, the target's address and the networks
+   your WireGuard config routes instead.
 2. Demonstrate the isolation: from the target, show that a ping to a public address fails; from
-   Kali, show that you can reach the target.
+   Kali, show that you can reach the target. With option 1, show that you reach your target and do
+   not reach another address in the lab network (pick any unused one).
 3. Initialise the Metasploit database with `sudo msfdb init`, start it, and confirm with `db_status`
    inside the console.
 4. Create a workspace named after yourself with `workspace -a <lastname>_lab`.
@@ -164,7 +186,8 @@ paragraph.
 Worth up to +20%. Pick **one**, and label the section clearly as a bonus.
 
 **Option A: pivot.** Add a third VM on a second isolated network that only the target VM can reach,
-so your Kali machine has no route to it. From your session, run
+so your Kali machine has no route to it (with option 1 that network already exists: find it from
+inside your session). From your session, run
 `post/multi/manage/autoroute`, then scan and identify a service on the third VM through the pivot.
 Show that the scan reaches a host your attacker VM cannot reach directly, and explain why a
 perimeter firewall is irrelevant here and what segmentation rule would have stopped you.
